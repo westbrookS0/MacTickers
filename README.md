@@ -1,6 +1,6 @@
 # MacTickers · 网速行情与系统行情
 
-两款独立的 macOS 菜单栏工具。网速行情回答「现在谁在占带宽」，系统行情把整机功耗、充电器输入和电池充放电画在同一张图里。按秒采样，支持回看近 7 天曲线、切换 K 线和导出 CSV。
+两款独立的 macOS 菜单栏工具。网速行情回答「现在上行和下行网速是多少，谁在占带宽」，系统行情把「整机功耗、充电器输入和电池充放电、CPU占用情况、RAM情况等」画在同一张图里。按秒采样，支持回看近 7 天曲线、切换 K 线和导出 CSV。
 
 **[下载两款应用 · 通用 DMG](https://github.com/westbrookS0/MacTickers/releases/download/v1.0.0/MacTickers-1.0.0-universal.dmg)**　·　[仅网速行情](https://github.com/westbrookS0/MacTickers/releases/download/v1.0.0/NetTicker-1.3.0-universal.zip)　·　[仅系统行情](https://github.com/westbrookS0/MacTickers/releases/download/v1.0.0/SystemTicker-1.11.0-universal.zip)　·　[所有版本与校验值](https://github.com/westbrookS0/MacTickers/releases)
 
