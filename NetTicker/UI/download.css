@@ -1,0 +1,55 @@
+button.curlPart{gap:0;min-height:36px;background:#13303455;color:#e0f9f2;outline-offset:-2px}
+.curlPart:hover,.curlPart:focus-visible{background:#1c3b42}
+.curlPart .partName span{color:#73edcf;font-weight:570}
+.detailLink{display:inline-flex;align-items:center;gap:7px;justify-self:start;font-size:12px;color:var(--down)}
+.detailLink i{width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:1.5px 1.5px 0 0}
+#downloadDialog{color:var(--fg);background:#111c2b;width:min(562px,92vw);max-height:calc(100vh - 56px);border:1px solid #34465f;border-radius:18px;box-shadow:0 24px 94px #0009;margin:auto;padding:0;overflow-y:auto;overflow-x:hidden;outline:none;--inset:24px;user-select:text;-webkit-user-select:text}
+#downloadDialog::backdrop{background:#040915ac;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.detailTop,.fileGlyph,#detailState,.progressLabel,.detailStats,.detailStats span,#detailHelp{display:flex;align-items:center}
+.detailTop{gap:12px;border-bottom:1px solid #27364b;padding:19px var(--inset);background:#152235}
+.fileGlyph{width:39px;height:39px;border-radius:11px;background:#193d3f;color:#56e4bd;justify-content:center}
+.fileGlyph svg{width:23px;height:23px;stroke-width:1.65}
+#detailTitle{font-size:17px}
+#detailPID{display:block;color:#97aac5;font-size:12px;margin-top:3px}
+#detailState{gap:7px;font-size:12px;font-weight:500;color:var(--down)}
+#detailState:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+#detailState.idle{color:#f7bc72}
+#detailState.muted{color:#a2b3cc}
+#downloadClose{width:27px;height:27px;border-radius:7px;color:#b3c3d9;margin-right:-5px;outline-offset:1px}
+#downloadClose:hover{background:#314259;color:#fff}
+#downloadClose:focus:not(:focus-visible){outline:none}
+#downloadClose:focus-visible{outline:1px solid #536a87}
+.detailBody{padding:21px var(--inset) 17px}
+.fileData{display:grid;grid-template-columns:90px minmax(0,1fr);row-gap:12px;margin:0;line-height:1.55}
+.fileData dt{color:#98acc4;font-size:13px}
+.fileData dd{margin:0;color:#dbe5f3;font-size:13px;overflow-wrap:anywhere;max-height:4.7em;overflow:auto;unicode-bidi:plaintext}
+#detailTask{font-weight:580;color:#f6f9ff;font-size:15px;line-height:1.4}
+#detailName{font-size:14px;font-weight:510}
+#detailHost,#detailFile{color:#c1d0e4}
+.transfer{margin-top:21px;border:1px solid #27394e;border-radius:12px;background:#0c1522;padding:17px 19px 18px}
+.progressLabel{justify-content:space-between;gap:14px;align-items:baseline}
+#detailAmount{font-size:13px;color:#cbd7e8}
+#detailPercent{font-size:20px;font-weight:600;color:var(--down)}
+#detailTrack{height:7px;border-radius:5px;background:#25354b;overflow:hidden;margin-top:10px}
+#detailTrack i{display:block;width:0;height:100%;background:linear-gradient(90deg,#20bba0,#4de4bc);border-radius:5px;transition:width .25s ease-out}
+.detailStats{margin-top:20px}
+.detailStats>div{padding:0 0 0 22px;width:50%;min-width:0}
+.detailStats>div:first-child{padding-left:0;border-right:1px solid #27364a}
+.detailStats span{font-size:12px;color:#9fb4cd;gap:5px}
+.detailStats svg,#detailHelp svg{width:14px;height:14px}
+.detailStats svg{color:#84baff}
+.detailStats div:first-child svg{color:var(--down)}
+.detailStats strong{display:block;font-size:19px;font-weight:560;margin-top:6px;line-height:1.2}
+#detailHelp{color:#98acc4;font-size:12px;line-height:1.55;margin-top:14px;gap:7px}
+#detailHelp span{flex:1}
+#lookupNote{font-size:12px;color:#98acc4;margin-inline-start:8px}
+#lookupTask,#querySize{font-size:12px;padding:6px 9px;color:#80e7cb;border:1px solid #345856;border-radius:7px}
+#lookupTask:hover,#querySize:hover{background:#213b43}
+@media(max-height:650px){
+ .detailTop{padding-block:14px}.detailBody{padding-block:16px}.fileData{row-gap:9px}.transfer{margin-top:16px;padding-block:14px}
+}
+@media(prefers-reduced-motion:reduce){#detailTrack i{transition:none}}
+
+#fileKind{display:block;font-size:14px;font-weight:550;margin-bottom:3px;color:#e3ecfa}
+#fileKind:not([hidden])+#detailName{font-size:12px;color:#9fb4cd;font-weight:400}
+#detailTask,#detailName,#detailFile,#detailHost{user-select:text;-webkit-user-select:text}

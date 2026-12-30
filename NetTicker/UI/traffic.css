@@ -1,0 +1,83 @@
+#views{border:1px solid var(--line);margin-left:12px;background:#101825}
+#views button{gap:6px;padding-inline:12px;font-size:13px;height:26px}
+#views svg{width:15px;height:15px}
+#views .selected svg{color:var(--down)}
+.metricRank{margin-left:auto;font-size:11.5px;gap:3px;color:#a3b4ca}
+.metricRank:hover,.metricRank.active{color:var(--c)}
+.metricRank svg{width:12px;height:12px;transform:rotate(-90deg)}
+.metricRank.active svg{transform:rotate(0deg)}
+#dashboard.past .metricRank,#dashboard.ranking #backToday,#dashboard.ranking #dateButton,#dashboard.ranking #export,#dashboard.ranking header>.anchor:has(#dateButton){display:none}
+#dashboard.ranking .chart,#dashboard.ranking .overview{display:none}
+#apps{grid-row:3/5;display:flex;flex-direction:column;margin-top:var(--gap);overflow:hidden;--cols:38px minmax(180px,1.65fr) minmax(115px,.92fr) minmax(115px,.92fr) minmax(138px,1fr);--bar:var(--down)}
+#apps.byUp{--bar:var(--up)}
+.appsHead{display:flex;align-items:center;gap:13px;min-height:61px;padding:0 var(--pad)}
+#spanLabel,#appCount,.appNote,.columnHead{font-size:12px;color:#95a7bf}
+#appCount{color:#a7b7ce}
+.trafficGrid{display:grid;grid-template-columns:var(--cols);padding:0 var(--pad);align-items:center;text-align:left;column-gap:0;width:100%}
+.trafficGrid>:first-child{text-align:center;padding-right:10px}
+.trafficGrid>:nth-child(3),.trafficGrid>:nth-child(4){text-align:right;justify-self:end}
+.trafficGrid>:nth-child(5){margin-left:clamp(20px,3.9vw,52px)}
+.columnHead{background:#151f2e;min-height:36px;box-shadow:inset 0 1px #243043,inset 0 -1px #243043}
+.columnHead button{gap:4px;height:100%;color:#a9bad0}
+.columnHead svg{width:13px;height:13px;color:inherit;opacity:.25}
+.columnHead button:hover,.columnHead [aria-pressed=true]{color:var(--c)}
+.columnHead button:hover svg,.columnHead [aria-pressed=true] svg{opacity:1}
+#appList{min-height:0;overflow:auto;flex:1;outline-offset:-3px;scrollbar-gutter:stable;overflow-anchor:none}
+#appList:focus-visible{outline:1px solid #345263}
+.appGroup{width:100%;border-bottom:1px solid #202d3e}
+.appGroup:last-child{border-bottom:none}
+.appRow{min-height:58px;color:var(--fg);font-size:13px;gap:0;white-space:normal;outline-offset:-2px}
+.appRow:hover{background:#192637}
+.appRow[aria-expanded=true]{background:#19283a}
+.appIndex{font-size:12px;color:#8799b3}
+.appGroup:first-child .appIndex{color:var(--bar);font-weight:600}
+.appName,.appDesc,.appBadge,.partName,.portion,.appNote{display:flex;align-items:center}
+.appName{gap:10px;min-width:0;overflow:hidden}
+.appBadge{height:32px;width:32px;flex:none;justify-content:center}
+.appBadge img{width:100%;height:100%;object-fit:contain}
+.appBadge.letter{border-radius:9px;font-weight:600;color:#c2d9fa;background:#243750;font-size:15px;border:1px solid #334964;width:28px;height:28px;margin:2px}
+.appDesc{flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+.appDesc b,.appDesc small,.partName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appDesc b{font-size:14px;font-weight:540;letter-spacing:.01em}
+.appDesc small{font-size:11.5px;color:#98abc3}
+.appName svg{color:#879cb6;width:13px;height:13px;transform:rotate(-90deg)}
+[aria-expanded=true] .appName svg{transform:none;color:#b0c5e3}
+.appRate{color:var(--c);font-weight:540;font-size:14px;white-space:nowrap}
+.appRate.zero{color:#64768d;font-weight:400}
+.portion{gap:10px;justify-content:space-between}
+.portion em{width:52px;text-align:right;font-size:12px;color:#c5d3e6;font-style:normal}
+.shareTrack{flex:1;height:5px;background:#233146;border-radius:4px;min-width:34px;overflow:hidden}
+.shareTrack i{background:var(--bar);height:100%;border-radius:inherit;display:block}
+.processList{background:#0d1623;border-top:1px solid #233249;padding-block:4px}
+.part{min-height:32px;color:#bdcadb;font-size:12px}
+.part .appRate{font-size:12px;font-weight:480}
+.partName{gap:12px;min-width:0;padding-left:42px}
+.partName small{font-size:11px;white-space:nowrap;color:#92a6c0}
+.partName span{font-weight:480}
+#appEmpty{flex:1;min-height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#aabbd1;gap:9px;font-size:13px}
+#appEmpty small{font-size:12px;color:var(--muted)}
+#relayList{flex-shrink:0;max-height:30%;overflow:auto;border-top:1px solid #293649;background:#141f2e}
+#relayList .appRow{min-height:54px}
+#relayList .appIndex{font-size:17px;color:#a2b4cf}
+.relayTag{justify-self:start;color:#b2c3df;background:#23324a;font-size:11.5px;border-radius:5px;padding:4px 8px;white-space:nowrap}
+.appNote{padding:10px var(--pad);color:#91a5c0;min-height:38px;gap:7px;line-height:1.55;border-top:1px solid var(--line)}
+.appNote svg{width:15px;height:15px}
+@media(max-width:980px){
+ #network{max-width:126px}
+ #views button{font-size:12px;padding-inline:8px}
+ #views svg{display:none}
+ #views{margin-left:2px}
+ .trafficGrid>:nth-child(5){margin-left:23px}
+ #apps{--cols:32px minmax(170px,1.55fr) minmax(112px,.86fr) minmax(112px,.86fr) minmax(132px,1fr)}
+ .appName{gap:7px}
+ .appDesc b,.appRate{font-size:13px}
+ .appNote{font-size:11.5px}
+ .partName{padding-left:20px}
+}
+@media(max-height:710px){
+ .appsHead{min-height:49px}
+ .columnHead{min-height:32px}
+ .appRow,#relayList .appRow{min-height:49px}
+ .appNote{min-height:32px;padding-block:6px}
+ .part{min-height:27px}
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<title>网速行情</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="traffic.css">
+<link rel="stylesheet" href="download.css">
+</head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="s-rank" viewBox="0 0 24 24"><path d="M4 5v14h16M8 6h12M8 10h8M8 14h4" stroke-width="2.1"/></symbol>
+  <symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+  <symbol id="s-logo" viewBox="0 0 32 32"><path d="M2 19h6l5-13 6 19 4-11h4l3-6" stroke-width="3.5"/></symbol>
+  <symbol id="s-wifi" viewBox="0 0 24 24"><path d="M2 8.4a16 16 0 0 1 20 0M5.3 12a11 11 0 0 1 13.4 0m-10 3.6a5.8 5.8 0 0 1 6.6 0"/><circle cx="12" cy="19" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="s-net" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 16v4m-5 0h10"/></symbol>
+  <symbol id="s-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 14h.7m3.3 0h.7m3.3 0h.7M8 17.5h.7m3.3 0h.7"/></symbol>
+  <symbol id="s-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="s-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="s-settings" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+  <symbol id="s-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" stroke-width="2.3"/></symbol>
+  <symbol id="s-up" viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" stroke-width="2.3"/></symbol>
+  <symbol id="s-flow" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10z"/><path d="M14 2.8V10h7.2A9 9 0 0 0 14 2.8z"/></symbol>
+  <symbol id="s-line" viewBox="0 0 24 24"><path d="M3 17 9 9l5 4 7-9"/><path d="M3 21h18" opacity=".5"/></symbol>
+  <symbol id="s-candle" viewBox="0 0 24 24"><path d="M7 3v4m0 9v5m10-19v3m0 8v5"/><rect x="4.5" y="7" width="5" height="9" rx=".75"/><rect x="14.5" y="5" width="5" height="8" rx=".75"/></symbol>
+  <symbol id="s-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" stroke-width="2.5"/></symbol>
+  <symbol id="s-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+  <symbol id="s-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="s-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+  <symbol id="s-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+  <symbol id="s-return" viewBox="0 0 24 24"><path d="M3 8h12a6 6 0 0 1 0 12h-2M8 3 3 8l5 5"/></symbol>
+</svg>
+<div id="dashboard">
+  <header>
+    <div class="brand"><svg><use href="#s-logo"/></svg><h1>网速行情</h1></div>
+    <span class="separator"></span>
+    <span id="connection" class="inline"><svg><use id="netIcon" href="#s-wifi"/></svg><span id="network">正在识别网卡</span></span>
+    <nav class="seg" id="views" aria-label="监控视图">
+      <button data-view="chart" class="selected" aria-pressed="true" title="网速走势 ⌘1"><svg><use href="#s-line"/></svg>网速走势</button>
+      <button data-view="apps" aria-pressed="false" title="应用排行 ⌘2"><svg><use href="#s-rank"/></svg>应用排行</button>
+    </nav>
+    <div class="fill"></div>
+    <button id="backToday" class="back" hidden>回到今天</button>
+    <div class="anchor">
+      <button id="dateButton" class="control" aria-label="选择日期" aria-expanded="false"><svg><use href="#s-calendar"/></svg><span id="date">今天</span><svg class="tiny"><use href="#s-chevron"/></svg></button>
+      <div id="dates" class="popup" hidden></div>
+    </div>
+    <button class="control square" id="export" aria-label="导出当日 CSV" title="导出当日逐秒数据为 CSV"><svg><use href="#s-export"/></svg></button>
+    <div class="anchor">
+      <button class="control square" id="settingsButton" aria-label="显示设置" title="显示设置" aria-expanded="false"><svg><use href="#s-settings"/></svg></button>
+      <div class="popup" id="settings" hidden>
+        <strong>显示设置</strong>
+        <div class="settingLabel">速率单位</div>
+        <div class="seg" id="units"><button data-unit="auto">自动</button><button data-unit="mb">MB/s</button><button data-unit="bits">Mbps</button></div>
+        <label id="menuSetting">在 Mac 菜单栏显示网速<input id="menuSpeeds" type="checkbox" checked><i></i></label>
+        <p>按本机网卡收发字节统计，包含局域网流量。1 MB/s = 8 Mbps，单位按 1000 进位。</p>
+        <p>关闭窗口后继续记录，按 ⌘Q 退出。记录保存在本机，可查看最近 7 天。</p>
+      </div>
+    </div>
+  </header>
+  <section class="metrics" aria-label="网速概览">
+    <article class="panel metric down">
+      <div class="metricLabel"><span class="icon"><svg><use href="#s-down"/></svg></span><span id="downLabel">实时下载</span><button class="metricRank" data-by="down" title="按下载速度查看应用">下载排行<svg><use href="#s-chevron"/></svg></button></div>
+      <div class="reading"><b id="down">—</b><span id="downUnit"></span></div>
+      <div class="sub"><span>峰值</span><strong id="downPeak">—</strong><i></i><span>均速</span><strong id="downAvg">—</strong></div>
+      <canvas id="downSpark" class="spark" aria-hidden="true"></canvas>
+    </article>
+    <article class="panel metric up">
+      <div class="metricLabel"><span class="icon"><svg><use href="#s-up"/></svg></span><span id="upLabel">实时上传</span><button class="metricRank" data-by="up" title="按上传速度查看应用">上传排行<svg><use href="#s-chevron"/></svg></button></div>
+      <div class="reading"><b id="up">—</b><span id="upUnit"></span></div>
+      <div class="sub"><span>峰值</span><strong id="upPeak">—</strong><i></i><span>均速</span><strong id="upAvg">—</strong></div>
+      <canvas id="upSpark" class="spark" aria-hidden="true"></canvas>
+    </article>
+    <article class="panel metric total">
+      <div class="metricLabel"><span class="icon"><svg><use href="#s-flow"/></svg></span><span id="flowLabel">今日流量</span></div>
+      <div class="reading"><b id="total">—</b><span id="totalUnit"></span></div>
+      <div id="split"><i></i><i></i></div>
+      <div class="sub"><span class="legendDot down"></span><span>下载</span><strong id="rxBytes">—</strong><i></i><span class="legendDot up"></span><span>上传</span><strong id="txBytes">—</strong></div>
+    </article>
+  </section>
+  <section class="panel chart">
+    <div class="chartHead">
+      <h2 id="chartTitle">速率走势</h2>
+      <div class="legends"><button class="down on" id="toggleDown" aria-pressed="true"><i></i>下载</button><button class="up on" id="toggleUp" aria-pressed="true"><i></i>上传</button></div>
+      <div class="fill"></div>
+      <button id="follow" class="back" hidden><svg><use href="#s-return"/></svg>返回实时</button>
+      <div class="seg" id="ranges">
+        <button data-range="60" class="selected">1 分钟</button><button data-range="300">5 分钟</button><button data-range="1800">30 分钟</button><button data-range="3600">1 小时</button><button data-range="21600">6 小时</button><button data-range="0">全天</button>
+      </div>
+      <span class="separator"></span>
+      <div class="seg" id="modes">
+        <button data-mode="line" class="selected" aria-label="分时折线图" title="分时折线图"><svg><use href="#s-line"/></svg></button>
+        <button data-mode="candle" aria-label="K 线图" title="K 线图，查看时段内的开盘、最高、最低和收盘速度"><svg><use href="#s-candle"/></svg></button>
+      </div>
+    </div>
+    <div id="plot">
+      <canvas id="main" aria-label="网速随时间变化的图表"></canvas>
+      <div id="empty" hidden></div>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </div>
+  </section>
+  <section class="panel overview">
+    <div class="overviewHead">
+      <h2>全天概览</h2>
+      <span id="bucketLabel">每 2 分钟流量</span>
+      <div class="fill"></div>
+      <span class="inline hint"><svg><use href="#s-mouse"/></svg>拖选时段放大</span>
+    </div>
+    <div id="miniPlot">
+      <canvas id="overview" aria-label="全天流量柱状图，拖动选取时段放大"></canvas>
+      <div id="miniTip" class="tooltip" hidden></div>
+    </div>
+  </section>
+  <section class="panel" id="apps" aria-label="实时应用网速排行" hidden>
+    <div class="appsHead">
+      <h2>应用排行</h2><span id="appCount"></span><div class="fill"></div>
+      <span id="spanLabel"></span>
+      <div class="seg" id="periods" aria-label="应用速度统计时长">
+        <button data-period="1" class="selected">实时</button><button data-period="10">近 10 秒</button><button data-period="60">近 1 分钟</button>
+      </div>
+    </div>
+    <div class="trafficGrid columnHead">
+      <span>#</span><span>应用与进程</span>
+      <button class="down" id="sortDown" data-by="down" title="按下载速度从高到低排列">下载速度<svg><use href="#s-down"/></svg></button>
+      <button class="up" id="sortUp" data-by="up" title="按上传速度从高到低排列">上传速度<svg><use href="#s-down"/></svg></button>
+      <span id="shareLabel" title="分母为已识别且未列为代理转发的应用速率之和">下载占比</span>
+    </div>
+    <div id="appList" tabindex="0" aria-label="应用列表，点击一行查看进程"></div>
+    <div id="appEmpty" role="status" hidden></div>
+    <div id="relayList" hidden></div>
+    <div class="appNote"><svg><use href="#s-info"/></svg><span id="appNote"></span></div>
+  </section>
+  <footer>
+    <span class="inline" id="live"><i></i><span id="liveLabel">正在连接</span></span>
+    <span id="frequency">每秒更新</span>
+    <button id="pause" title="暂停或继续监控 ⌘P"><svg><use id="playIcon" href="#s-pause"/></svg><span id="pauseLabel">暂停</span></button>
+    <span id="issue" hidden>本地记录读写失败</span>
+    <div class="fill"></div>
+    <span id="coverage" class="inline"><svg><use href="#s-time"/></svg><span id="duration">已记录 0 秒</span></span>
+    <span class="separator"></span><time id="clock">—</time>
+  </footer>
+</div>
+<div id="notice" role="status" hidden></div>
+<dialog id="downloadDialog" aria-labelledby="detailTitle" aria-describedby="detailNote">
+  <div class="detailTop">
+    <span class="fileGlyph"><svg viewBox="0 0 24 24"><path d="M5 4v-1h9l5 5v13H5V4m9-1v5h5M12 10v7m-3-3 3 3 3-3"/></svg></span>
+    <div><h2 id="detailTitle">下载详情</h2><span id="detailPID"></span></div>
+    <div class="fill"></div>
+    <span id="detailState"></span>
+    <button id="downloadClose" aria-label="关闭下载详情" title="关闭详情（Esc）" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="detailBody">
+    <dl class="fileData">
+      <dt id="taskLabel" hidden>Codex 任务</dt>
+      <dd id="taskSection" hidden>
+        <span id="detailTask"></span>
+        <button id="lookupTask" hidden>读取本机任务记录</button>
+        <small id="lookupNote" hidden>仅本次，匹配任务名和下载大小</small>
+      </dd>
+      <dt>下载内容</dt><dd><strong id="fileKind" hidden></strong><span id="detailName"></span></dd>
+      <dt>来源</dt><dd id="detailHost"></dd>
+      <dt>本地文件</dt><dd id="detailFile"></dd>
+    </dl>
+    <div class="transfer">
+      <div class="progressLabel"><span id="detailAmount"></span><strong id="detailPercent"></strong></div>
+      <div id="detailTrack" role="progressbar" aria-label="下载进度" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <div class="detailStats">
+        <div><span><svg><use href="#s-down"/></svg>下载速度</span><strong id="detailSpeed"></strong></div>
+        <div><span><svg><use href="#s-time"/></svg>预计剩余</span><strong id="detailETA"></strong></div>
+      </div>
+    </div>
+    <div id="detailHelp"><svg><use href="#s-info"/></svg><span id="detailNote"></span>
+      <button id="querySize" hidden>向来源查询大小</button>
+    </div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+<script src="download.js"></script>
+<script src="traffic.js"></script>
+</body>
+</html>
